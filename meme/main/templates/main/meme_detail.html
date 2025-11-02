@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мем #{{ meme.id }} | MemeFactory</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <style>
+        .meme-detail-container {
+            text-align: center;
+            padding: 20px;
+        }
+        .meme-image {
+            max-width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .meme-actions {
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🎭 MemeFactory</h1>
+            <p>Мем #{{ meme.id }}</p>
+            <a href="/" class="btn">🎨 Создать свой мем</a>
+            <a href="/random/" class="btn">🎲 Случайный мем</a>
+        </header>
+
+        <div class="meme-detail-container">
+            <div class="meme-card">
+                <h2>{{ meme.title }}</h2>
+                
+                <img src="{{ meme.final_meme.url }}" alt="{{ meme.title }}" class="meme-image">
+                
+                {% if meme.top_text %}
+                <div class="meme-text top-text">🔝 {{ meme.top_text }}</div>
+                {% endif %}
+                
+                {% if meme.bottom_text %}
+                <div class="meme-text bottom-text">🔻 {{ meme.bottom_text }}</div>
+                {% endif %}
+                
+                <div class="meme-actions">
+                    <button onclick="shareMeme()" class="btn share-btn">📤 Поделиться</button>
+                    <button onclick="downloadMeme()" class="btn download-btn">💾 Скачать</button>
+                </div>
+                
+                <div class="meme-info">
+                    <p><strong>Создан:</strong> {{ meme.created_at|date:"d.m.Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shareMeme() {
+            const shareUrl = window.location.href;
+            const shareText = 'Посмотри на этот мем!';
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Мем с MemeFactory',
+                    text: shareText,
+                    url: shareUrl,
+                });
+            } else {
+                navigator.clipboard.writeText(shareUrl)
+                    .then(() => alert('Ссылка скопирована!'));
+            }
+        }
+        
+        function downloadMeme() {
+            const link = document.createElement('a');
+            link.download = 'meme-{{ meme.id }}.png';
+            link.href = '{{ meme.final_meme.url }}';
+            link.click();
+        }
+    </script>
+</body>
+</html>

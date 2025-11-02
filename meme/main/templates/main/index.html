@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator 🎭</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🎭 MemeFactory</h1>
+            <p class="tagline">Создавай мемы как про-мемолог!</p>
+        </header>
+
+        <main class="main-content">
+            <div class="control-panel">
+                <button class="btn btn-outline-primary">
+                    <a href="/random/" class="btn" style="background: #9c27b0; text-decoration: none; color: aliceblue;">
+                        🎲 Случайный мем
+                    </a>
+                </button>
+                
+                <div class="upload-section">
+                    <label for="imageUpload" class="upload-btn">
+                        📁 Загрузить изображение
+                    </label>
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                    <div id="fileName" class="file-name"></div>
+                </div>
+
+                <div class="text-controls">
+                    <div class="input-group">
+                        <label for="topText">🔝 Верхний текст:</label>
+                        <input type="text" id="topText" placeholder="Напиши что-то...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="bottomText">🔻 Нижний текст:</label>
+                        <input type="text" id="bottomText" placeholder="А здесь по желанию...">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="textColor">🎨 Цвет текста:</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="textSize">📏 Размер текста:</label>
+                        <input type="range" id="textSize" min="20" max="80" value="40">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn generate-btn" onclick="generateMeme()">
+                        😂 Создать мем
+                    </button>
+                    <button class="btn save-btn" onclick="saveMeme()">
+                        💾 Сохранить мем
+                    </button>
+                    <button class="btn reset-btn" onclick="resetEditor()">
+                        🔄 Новый мем
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="canvas-container">
+                    <canvas id="memeCanvas"></canvas>
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Генерируем шедевр...</p>
+                    </div>
+                </div>
+                <div id="share-panel" class="share-panel" style="display: none;">
+                    <h3>🎉 Мем готов!</h3>
+                    <div class="share-actions">
+                        <button onclick="saveToGallery()" class="btn save-gallery-btn">
+                            💾 Сохранить в галерею
+                        </button>
+                        <button onclick="shareMeme()" class="btn share-btn">
+                            📤 Поделиться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{% static 'main/js/script.js' %}"></script>
+</body>
+</html>

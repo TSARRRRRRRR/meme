@@ -1,0 +1,82 @@
+.random-meme-container {
+    text-align: center;
+    padding: 20px;
+}
+        
+.meme-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+    
+.meme-image {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.meme-text {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+        
+.top-text {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #333;
+}
+        
+.bottom-text {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #333;
+}
+        
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 25px 0;
+}    
+        
+.stats {
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.9em;
+}
+        
+.new-meme-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+        
+.new-meme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+        
+.refresh-btn {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+}
+        
+.share-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+}
+        
+.home-btn {
+    background: linear-gradient(45deg, #ffa726, #ff9800);
+}

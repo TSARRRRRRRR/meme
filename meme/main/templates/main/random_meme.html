@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Случайный мем 🎲 | MemeFactory</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/random.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <div class="random-meme-container">
+            <div class="meme-card">
+                <h2>{{ meme.title }}</h2>
+                
+                <div class="meme-image-container">
+                    <img src="{{ meme.final_meme.url }}" 
+                         alt="{{ meme.title }}" 
+                         class="meme-image"
+                         onclick="goToMemePage({{ meme.id }})"
+                         style="cursor: pointer;"
+                         title="Кликни для нового мема!">
+                </div>
+                
+                {% if meme.top_text %}
+                <div class="meme-text top-text">
+                    <i class="bi bi-arrow-up"></i> {{ meme.top_text }} <i class="bi bi-arrow-up"></i>
+                </div>
+                {% endif %}
+                
+                {% if meme.bottom_text %}
+                <div class="meme-text bottom-text">
+                    <i class="bi bi-arrow-down"></i> {{ meme.bottom_text }} <i class="bi bi-arrow-up"></i>
+                </div>
+                {% endif %}
+
+                <div class="action-buttons">
+                    <button onclick="shareMeme()" class="new-meme-btn share-btn">
+                        <i class="bi bi-share"></i> Поделиться <i class="bi bi-share"></i>
+                    </button>
+                    
+                    <a href="/" class="new-meme-btn home-btn">
+                        <i class="bi bi-palette"></i> Создать<i class="bi bi-palette"></i> <br><i class="bi bi-palette"></i><br><i class="bi bi-palette"></i> свой <i class="bi bi-palette"></i>
+                    </a>
+                </div>
+                
+                <div class="meme-info">
+                    <p><strong>ID мема:</strong> #{{ meme.id }}</p>
+                    <p><strong>Создан:</strong> {{ meme.created_at|date:"d.m.Y H:i" }}</p>
+                    
+                    <div class="stats">
+                        <i class="bi bi-emoji-sunglasses-fill"></i> Всего мемов в базе: {{ total_memes }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="meme-data" 
+        data-id="{{ meme.id }}"
+        data-top-text="{{ meme.top_text|escapejs }}"
+        data-bottom-text="{{ meme.bottom_text|escapejs }}"
+        data-share-url="/meme/{{ meme.id }}/"
+        style="display: none;">
+    </div>
+    <script src="{% static 'main/js/random.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

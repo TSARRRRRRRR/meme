@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка ⚠️ | MemeFactory</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">⚠️ Ошибка</h1>
+        </header>
+
+        <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 20px; margin-top: 20px;">
+            <div style="font-size: 4em; margin-bottom: 20px;">😵</div>
+            <h2>Что-то пошло не так</h2>
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 10px; margin: 20px 0;">
+                <strong>Ошибка:</strong> {{ error }}
+            </div>
+            
+            <p style="color: #666; margin-bottom: 30px;">
+                Попробуйте обновить страницу или вернуться позже.
+            </p>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="window.location.reload()" class="btn" style="background: #4ecdc4;">
+                    🔄 Обновить страницу
+                </button>
+                <a href="/" class="btn" style="background: #667eea;">
+                    🏠 На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

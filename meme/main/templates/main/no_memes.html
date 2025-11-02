@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нет мемов 😔 | MemeFactory</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">😔 Пока нет мемов</h1>
+        </header>
+
+        <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 20px; margin-top: 20px;">
+            <div style="font-size: 4em; margin-bottom: 20px;">🎭</div>
+            <h2>База мемов пуста</h2>
+            <p style="font-size: 1.2em; color: #666; margin-bottom: 30px;">
+                Пока никто не создал ни одного мема.<br>
+                Стань первым создателем контента!
+            </p>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="/" class="btn" style="padding: 15px 25px; font-size: 1.1em;">
+                    🎨 Создать первый мем
+                </a>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <h3>💡 Как это работает?</h3>
+                <p>Создайте мем используя наш генератор, и он автоматически появится<br>в коллекции случайных мемов для всех пользователей!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
